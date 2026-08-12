@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Spam Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> SMS Spam Detector</h1>
+            <p>Check if a message is spam or legitimate</p>
+        </header>
+
+        <div class="main-card">
+            <div class="input-section">
+                <textarea id="messageInput" placeholder="Type or paste your SMS message here..." rows="5"></textarea>
+                <div class="button-group">
+                    <button onclick="checkSpam()" class="btn-primary"> Check Message</button>
+                    <button onclick="clearAll()" class="btn-secondary"> Clear</button>
+                </div>
+            </div>
+
+            <div id="resultSection" style="display: none;">
+                <div class="divider"></div>
+                <h3>Results</h3>
+                <div id="messageDisplay" class="message-display"></div>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h4>CountVectorizer Model</h4>
+                        <div id="cvResult" class="result-badge">—</div>
+                        <p id="cvConfidence" class="confidence"></p>
+                    </div>
+                    <div class="result-card">
+                        <h4>TF-IDF Model</h4>
+                        <div id="tfidfResult" class="result-badge">—</div>
+                        <p id="tfidfConfidence" class="confidence"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3> About This Tool</h3>
+                <p>This tool uses two different machine learning models to detect spam messages:</p>
+                <ul>
+                    <li><strong>CountVectorizer:</strong> Counts word frequencies</li>
+                    <li><strong>TF-IDF:</strong> Weighs words based on importance</li>
+                </ul>
+                <p>Both models are trained on the SMS Spam Collection dataset.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built with Python, Flask, and Scikit-learn</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
